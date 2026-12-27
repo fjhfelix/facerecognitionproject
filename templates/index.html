@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA Biometric Vision Studio v3.0</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-initial-tab="{{ initial_tab | default('live') }}">
+  <div class="app-shell">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <circle cx="12" cy="11" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">AURA Vision</div>
+          <div class="brand-version">Biometric AI v3.0</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label" data-i18n="nav_core">Trung tâm Thị giác</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-tab="live">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            <span data-i18n="tab_live">Giám sát Trực tiếp</span>
+            <strong class="nav-badge">LIVE</strong>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="challenge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span data-i18n="tab_challenge">Thử thách eKYC</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="enroll">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            <span data-i18n="tab_enroll">Đăng ký FaceID</span>
+            <strong class="nav-badge" id="nav-id-count">0</strong>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span data-i18n="tab_studio">Phòng Lab Ảnh AI</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="dataset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span data-i18n="tab_dataset">Dữ liệu & Nhật ký</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-hw-card">
+        <div class="hw-chip">
+          <span class="pulse-dot"></span>
+          <span id="hw-accel-short">CoreML Neural Engine</span>
+        </div>
+        <div style="color: var(--text-muted); font-size: 11px;" id="hw-os-info">InsightFace buffalo_l · 512-D</div>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-heading" data-i18n="heading_live">Trung tâm Giám sát Sinh trắc học AI</h1>
+          <p id="page-subheading" data-i18n="subheading_live">Nhận diện đa khuôn mặt thời gian thực · Liveness 106 điểm mốc · Tư thế 3D & Giám sát tập trung</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="chip-btn active-chip" id="btn-sound" title="Toggle Biometric Audio Feedback">
+            <span id="sound-icon">🔊</span>
+            <span data-i18n="btn_sound">Âm thanh</span>
+          </button>
+          <button class="chip-btn" id="btn-lang">
+            <span>🌐</span>
+            <span id="lang-label">VI</span>
+          </button>
+          <button class="chip-btn" id="btn-theme">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label" data-i18n="btn_theme">Giao diện</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Global KPI Strip -->
+        <section class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <span data-i18n="kpi_perf">Hiệu năng AI</span>
+              <span style="color: var(--accent-emerald);">●</span>
+            </div>
+            <div class="kpi-value mono"><span id="kpi-fps">0.0</span> <small style="font-size:13px;font-weight:600;color:var(--text-secondary);">FPS</small></div>
+            <div class="kpi-sub mono"><span data-i18n="kpi_latency">Độ trễ suy luận:</span> <strong id="kpi-ms" style="color:var(--accent-cyan);">-- ms</strong></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <span data-i18n="kpi_recognitions">Tổng lượt nhận diện</span>
+            </div>
+            <div class="kpi-value mono" id="kpi-total-logs">0</div>
+            <div class="kpi-sub"><span data-i18n="kpi_today">Hôm nay:</span> <strong id="kpi-today-logs" class="mono">0</strong></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <span data-i18n="kpi_vault">Kho Danh tính FaceID</span>
+            </div>
+            <div class="kpi-value mono" id="kpi-identities">0</div>
+            <div class="kpi-sub"><span class="mono" id="kpi-vectors">0</span> <span data-i18n="kpi_vectors_lbl">vector 512 chiều</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <span data-i18n="kpi_security">An ninh Anti-Spoofing</span>
+            </div>
+            <div class="kpi-value mono" id="kpi-spoofs" style="color: var(--accent-emerald);">0</div>
+            <div class="kpi-sub" data-i18n="kpi_spoofs_sub">Cảnh báo giả mạo đã chặn</div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 1: LIVE VISION COMMAND ==================== -->
+        <section class="tab-pane active" id="pane-live">
+          <div class="vision-grid">
+            <!-- Left: Live Camera Stage -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title">
+                  <span class="pulse-dot"></span>
+                  <span data-i18n="live_feed_title">Luồng Thị giác Trực tiếp</span>
+                </div>
+                <div class="viewport-toolbar">
+                  <select class="select-sm" id="camera-source-select" title="Camera Source">
+                    <option value="webrtc" data-i18n="src_webrtc">Browser WebRTC (60fps HUD)</option>
+                    <option value="server" data-i18n="src_server">Server OpenCV Stream</option>
+                  </select>
+                  <select class="select-sm" id="webcam-device-select"></select>
+                  <button class="btn btn-sm btn-ghost" id="btn-mirror" title="Flip Mirror">🪞 Mirror</button>
+                  <button class="btn btn-sm btn-ghost" id="btn-snapshot" title="Download HUD Snapshot">📸 Snapshot</button>
+                  <button class="btn btn-sm btn-emerald" id="btn-toggle-cam">▶ Start Camera</button>
+                </div>
+              </div>
+
+              <div class="viewport-stage" id="live-stage">
+                <video id="live-video" class="mirrored" autoplay playsinline muted></video>
+                <img id="server-mjpeg" class="mjpeg-stream" style="display:none;" alt="Server Stream" />
+                <canvas id="live-hud-canvas" class="hud-canvas"></canvas>
+
+                <div class="viewport-placeholder" id="cam-placeholder">
+                  <div class="brand-logo" style="width:58px;height:58px;border-radius:18px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:30px;height:30px;"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                  </div>
+                  <h3 style="font-size:18px;font-weight:800;" data-i18n="cam_ready_title">Hệ thống Thị giác AI Sẵn sàng</h3>
+                  <p style="font-size:13.5px;color:var(--text-secondary);max-width:440px;" data-i18n="cam_ready_desc">
+                    Bật Camera để kích hoạt nhận diện khuôn mặt 512-D, kiểm tra thực thể sống 106 điểm mốc và la bàn tư thế 3D thời gian thực.
+                  </p>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-primary" id="btn-hero-start-cam">
+                      <span>🎥</span> <span data-i18n="btn_enable_cam">Bật Camera Trực tiếp</span>
+                    </button>
+                    <button class="btn btn-ghost" onclick="switchTab('studio')">
+                      <span>🖼️</span> <span data-i18n="btn_try_photo_lab">Hoặc thử với Ảnh Tĩnh</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="viewport-footer">
+                <div class="mode-pills" id="vision-mode-pills">
+                  <button class="pill-toggle active" data-mode="integrated" data-i18n="mode_integrated">⚡ Tích hợp Toàn diện</button>
+                  <button class="pill-toggle" data-mode="recognition" data-i18n="mode_recog">🎯 Chỉ Nhận diện</button>
+                  <button class="pill-toggle" data-mode="pose" data-i18n="mode_pose">🧭 Giám sát Tư thế 3D</button>
+                </div>
+                <div class="mode-pills" id="hud-style-pills">
+                  <button class="pill-toggle active" data-hud="cyber">Cyber HUD</button>
+                  <button class="pill-toggle" data-hud="mesh">106-Mesh</button>
+                  <button class="pill-toggle" data-hud="minimal">Minimal</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Telemetry, AI Tuning & Live Feed -->
+            <div class="right-stack">
+              <!-- Primary Subject Biometric Telemetry -->
+              <div class="glass-card">
+                <div class="card-header">
+                  <div class="card-title" data-i18n="telemetry_title">🧬 Phân tích Sinh trắc Chủ thể</div>
+                  <button class="btn btn-sm btn-ghost" id="btn-quick-enroll-jump" onclick="switchTab('enroll')" data-i18n="btn_quick_enroll">+ Đăng ký mới</button>
+                </div>
+                <div class="card-body subject-telemetry">
+                  <div class="subject-head">
+                    <div>
+                      <div class="subject-name-lg" id="subj-name" data-i18n="waiting_face">Đang chờ khuôn mặt...</div>
+                      <div style="font-size:12px;color:var(--text-secondary);" id="subj-meta">Cosine Sim: -- · Age/Gender: --</div>
+                    </div>
+                    <span class="status-pill status-live" id="subj-liveness-badge">IDLE</span>
+                  </div>
+
+                  <div class="pose-bars">
+                    <div class="mini-metric">
+                      <div class="mini-metric-lbl">Yaw (Trái/Phải)</div>
+                      <div class="mini-metric-val mono" id="subj-yaw">0.0°</div>
+                    </div>
+                    <div class="mini-metric">
+                      <div class="mini-metric-lbl">Pitch (Ngẩng/Cúi)</div>
+                      <div class="mini-metric-val mono" id="subj-pitch">0.0°</div>
+                    </div>
+                    <div class="mini-metric">
+                      <div class="mini-metric-lbl" data-i18n="lbl_attention">Độ tập trung</div>
+                      <div class="mini-metric-val mono" id="subj-attention" style="color:var(--accent-emerald);">100%</div>
+                    </div>
+                  </div>
+
+                  <div class="sparkline-box">
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:4px;">
+                      <span data-i18n="ear_waveform">Biểu đồ Chớp mắt (106-Pt EAR Waveform)</span>
+                      <span class="mono">EAR: <strong id="subj-ear" style="color:var(--accent-cyan);">0.30</strong> · Blinks: <strong id="subj-blinks">0</strong></span>
+                    </div>
+                    <canvas id="ear-sparkline" class="sparkline-canvas" width="320" height="44"></canvas>
+                  </div>
+
+                  <div class="signal-tags" id="subj-signals">
+                    <span class="signal-tag">CoreML 512-D Ready</span>
+                    <span class="signal-tag">106-Landmark Anti-Spoof</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real-time AI Parameter Tuning -->
+              <div class="glass-card">
+                <div class="card-header">
+                  <div class="card-title" data-i18n="tuning_title">🎛️ Tinh chỉnh AI Thời gian thực</div>
+                  <span class="mono" style="font-size:11.5px;color:var(--accent-cyan);" id="det-res-badge">320px Turbo</span>
+                </div>
+                <div class="card-body tuning-grid">
+                  <div class="control-row">
+                    <div class="control-label">
+                      <span data-i18n="lbl_sim_thresh">Ngưỡng Độ tin cậy (Cosine Similarity)</span>
+                      <strong class="mono" id="val-sim-thresh">45%</strong>
+                    </div>
+                    <input type="range" id="slider-sim-thresh" min="25" max="80" value="45" />
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="control-row">
+                      <div class="control-label"><span data-i18n="lbl_strictness">Chế độ Anti-Spoof</span></div>
+                      <select class="select-sm" id="select-strictness">
+                        <option value="relaxed">Relaxed (Nhạy)</option>
+                        <option value="balanced" selected>Balanced (Chuẩn)</option>
+                        <option value="strict">Strict (Ngân hàng)</option>
+                      </select>
+                    </div>
+                    <div class="control-row">
+                      <div class="control-label"><span data-i18n="lbl_det_res">Độ phân giải Quét</span></div>
+                      <select class="select-sm" id="select-det-res">
+                        <option value="320" selected>320×320 (Siêu mượt)</option>
+                        <option value="480">480×480 (Cân bằng)</option>
+                        <option value="640">640×640 (Tầm xa)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Recognition History Feed -->
+              <div class="glass-card">
+                <div class="card-header">
+                  <div class="card-title" data-i18n="recent_feed_title">⚡ Nhật ký Nhận diện Gần nhất</div>
+                  <button class="btn btn-sm btn-ghost" onclick="switchTab('dataset')" data-i18n="btn_view_all">Xem tất cả →</button>
+                </div>
+                <div class="card-body">
+                  <div class="feed-list" id="live-feed-list">
+                    <div style="text-align:center;color:var(--text-muted);font-size:12.5px;padding:18px;" data-i18n="no_events_yet">
+                      Chưa có bản ghi nhận diện nào.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: ACTIVE eKYC CHALLENGE ==================== -->
+        <section class="tab-pane" id="pane-challenge">
+          <div class="challenge-layout">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title" data-i18n="kyc_scanner_title">🛡️ Buồng Xác thực Thực thể sống (Active eKYC)</div>
+                <span class="status-pill status-live" id="kyc-timer-badge">25.0s</span>
+              </div>
+              <div class="viewport-stage" id="kyc-stage-mount">
+                <!-- Shared live video/canvas mounts here seamlessly when on Challenge tab -->
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title" data-i18n="kyc_protocol_title">Quy trình Thử thách Sinh trắc 3 Bước</div>
+              </div>
+              <div class="card-body">
+                <div class="challenge-banner" id="kyc-prompt-banner">
+                  <div class="challenge-action-icon" id="kyc-current-icon">🛡️</div>
+                  <div class="challenge-action-title" id="kyc-current-title" data-i18n="kyc_idle_title">Sẵn sàng Kiểm tra Chống Giả mạo</div>
+                  <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;" id="kyc-current-sub" data-i18n="kyc_idle_desc">
+                    Hệ thống sẽ yêu cầu 3 hành động ngẫu nhiên (chớp mắt, xoay đầu 3D, biểu cảm) để chống ảnh in và video deepfake.
+                  </p>
+                </div>
+
+                <div class="step-checklist" id="kyc-steps-list"></div>
+
+                <div style="display:flex;gap:10px;margin-top:18px;">
+                  <button class="btn btn-emerald" style="flex:1;" id="btn-start-challenge">
+                    <span>🚀</span> <span data-i18n="btn_start_kyc">Bắt đầu Thử thách eKYC</span>
+                  </button>
+                  <button class="btn btn-ghost" id="btn-stop-challenge" data-i18n="btn_reset">Đặt lại</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: FACEID ENROLLMENT & VAULT ==================== -->
+        <section class="tab-pane" id="pane-enroll">
+          <div class="enroll-grid">
+            <!-- Guided Camera FaceID Scanner -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title" data-i18n="enroll_cam_title">📸 Quét Khuôn mặt Đa góc (Chuẩn FaceID)</div>
+                <span class="mono" style="font-size:12px;color:var(--accent-emerald);" id="enroll-counter-badge">0 / 15</span>
+              </div>
+              <div class="viewport-stage" id="enroll-stage-mount" style="max-height:360px;"></div>
+              <div class="card-body">
+                <div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:10px;">
+                  <input type="text" class="input-text" id="enroll-person-name" placeholder="Nhập tên danh tính (VD: PhiPhi, Felix...)" />
+                  <button class="btn btn-emerald" id="btn-start-guided-enroll">
+                    <span>✨</span> <span data-i18n="btn_auto_scan">Quét Tự động</span>
+                  </button>
+                  <button class="btn btn-ghost" id="btn-single-capture" title="Chụp 1 ảnh ngay">📷 +1</button>
+                </div>
+
+                <div class="angle-pills" id="enroll-angle-pills">
+                  <div class="angle-pill active" data-pose="Straight">Nhìn thẳng (0/3)</div>
+                  <div class="angle-pill" data-pose="Left">Quay trái (0/3)</div>
+                  <div class="angle-pill" data-pose="Right">Quay phải (0/3)</div>
+                  <div class="angle-pill" data-pose="Up">Ngẩng nhẹ (0/3)</div>
+                  <div class="angle-pill" data-pose="Down">Cúi nhẹ (0/3)</div>
+                </div>
+
+                <div style="font-size:12.5px;color:var(--accent-cyan);font-weight:600;margin-bottom:8px;" id="enroll-live-hint">
+                  Nhập tên và nhấn "Quét Tự động" — Vector 512-D sẽ được nạp nóng ngay lập tức!
+                </div>
+                <div class="thumb-strip" id="enroll-thumb-strip"></div>
+              </div>
+            </div>
+
+            <!-- Batch Photo Upload Enrollment -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title" data-i18n="enroll_upload_title">📁 Tải Ảnh Hàng loạt từ Máy tính</div>
+              </div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+                <input type="text" class="input-text" id="upload-person-name" placeholder="Tên người cần đăng ký (VD: John_Doe)" />
+
+                <div class="dropzone" id="enroll-dropzone" onclick="document.getElementById('enroll-files-input').click()">
+                  <input type="file" id="enroll-files-input" multiple accept="image/*" style="display:none;" />
+                  <div style="font-size:32px;margin-bottom:8px;">📤</div>
+                  <div style="font-weight:700;font-size:14px;" data-i18n="drop_photos_here">Kéo thả hoặc Chọn nhiều ảnh chân dung</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px;" data-i18n="drop_photos_sub">
+                    Hỗ trợ JPG, PNG, WEBP · Tự động cắt khuôn mặt 256×256, lọc ảnh mờ & trích xuất Vector CoreML ngay lập tức
+                  </div>
+                </div>
+
+                <div id="upload-enroll-result" style="font-size:12.5px;color:var(--text-secondary);"></div>
+                <div class="thumb-strip" id="upload-thumb-strip"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registered Identity Vault Gallery -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title" data-i18n="vault_gallery_title">🔐 Kho Danh tính Đã Đăng ký (Identity Vault)</div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm btn-ghost" id="btn-refresh-vault">↻ Làm mới</button>
+                <button class="btn btn-sm btn-primary" id="btn-rebuild-vault">⚡ Đồng bộ & Tối ưu toàn bộ Vector</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="vault-grid" id="vault-gallery-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: AI IMAGE STUDIO (1:N & 1:1) ==================== -->
+        <section class="tab-pane" id="pane-studio">
+          <div class="studio-split">
+            <!-- 1:N Group / Single Photo Inspector -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title" data-i18n="studio_1n_title">🔍 Phân tích Ảnh Đơn / Ảnh Nhóm (1:N Inspector)</div>
+                <input type="file" id="studio-inspect-input" accept="image/*" style="display:none;" />
+                <button class="btn btn-sm btn-primary" onclick="document.getElementById('studio-inspect-input').click()" data-i18n="btn_choose_photo">Chọn Ảnh Phân tích</button>
+              </div>
+              <div class="card-body">
+                <div class="dropzone" id="studio-inspect-drop" onclick="document.getElementById('studio-inspect-input').click()">
+                  <div style="font-size:28px;margin-bottom:6px;">🖼️</div>
+                  <div style="font-weight:700;font-size:13.5px;" data-i18n="inspect_drop_lbl">Tải lên bất kỳ bức ảnh cá nhân hoặc tập thể nào</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Nhận diện tất cả khuôn mặt, tuổi, giới tính, góc đầu 3D & điểm chất lượng</div>
+                </div>
+                <div id="studio-inspect-output" style="margin-top:16px;display:none;">
+                  <img id="studio-annotated-img" class="studio-preview-img" alt="Annotated Result" />
+                  <div class="detected-faces-grid" id="studio-faces-cards"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1:1 Biometric Face Verification -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title" data-i18n="studio_11_title">⚖️ Đối sánh Sinh trắc 1:1 (Face Verification)</div>
+                <button class="btn btn-sm btn-emerald" id="btn-run-compare" data-i18n="btn_compare_now">Đối sánh Ngay</button>
+              </div>
+              <div class="card-body">
+                <div class="compare-pair">
+                  <div class="dropzone" onclick="document.getElementById('cmp-file-a').click()" style="padding:18px 10px;">
+                    <input type="file" id="cmp-file-a" accept="image/*" style="display:none;" />
+                    <img id="cmp-preview-a" style="width:92px;height:92px;border-radius:12px;object-fit:cover;display:none;margin:0 auto 8px;" />
+                    <div id="cmp-placeholder-a" style="font-size:26px;margin-bottom:4px;">👤</div>
+                    <div style="font-size:12.5px;font-weight:700;">Ảnh Khuôn mặt A</div>
+                  </div>
+                  <div class="dropzone" onclick="document.getElementById('cmp-file-b').click()" style="padding:18px 10px;">
+                    <input type="file" id="cmp-file-b" accept="image/*" style="display:none;" />
+                    <img id="cmp-preview-b" style="width:92px;height:92px;border-radius:12px;object-fit:cover;display:none;margin:0 auto 8px;" />
+                    <div id="cmp-placeholder-b" style="font-size:26px;margin-bottom:4px;">👤</div>
+                    <div style="font-size:12.5px;font-weight:700;">Ảnh Khuôn mặt B</div>
+                  </div>
+                </div>
+
+                <div id="cmp-result-box" style="display:none;padding:18px;border-radius:14px;background:var(--bg-input);border:1px solid var(--border-subtle);text-align:center;">
+                  <div id="cmp-verdict-badge" class="status-pill status-live" style="font-size:13px;padding:6px 14px;margin-bottom:10px;">MATCH</div>
+                  <div class="mono" style="font-size:34px;font-weight:800;" id="cmp-sim-score">0.0%</div>
+                  <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;" id="cmp-meta-line">Cosine Similarity</div>
+                  <div class="progress-bar-outer">
+                    <div class="progress-bar-inner" id="cmp-sim-bar" style="width:0%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: DATASET INTELLIGENCE & AUDIT LOGS ==================== -->
+        <section class="tab-pane" id="pane-dataset">
+          <!-- Dataset Health & Quality Cleaner -->
+          <div class="glass-card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div class="card-title" data-i18n="ds_intel_title">🧠 Phân tích Chất lượng Dataset & Phân bố Góc mặt 3D</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary" id="btn-analyze-dataset" data-i18n="btn_scan_ds">🔍 Quét Chất lượng & Góc mặt</button>
+                <button class="btn btn-sm btn-danger" id="btn-clean-dataset" data-i18n="btn_clean_ds">🧹 Tự động Dọn ảnh Mờ / Trùng lặp</button>
+              </div>
+            </div>
+            <div class="card-body" id="dataset-report-container">
+              <div style="text-align:center;color:var(--text-muted);padding:18px;font-size:13px;" data-i18n="ds_click_hint">
+                Nhấn "Quét Chất lượng & Góc mặt" để kiểm tra độ đa dạng tư thế (Thẳng/Trái/Phải/Ngẩng/Cúi), phát hiện ảnh mờ/trùng lặp và ma trận tương đồng giữa các danh tính.
+              </div>
+            </div>
+          </div>
+
+          <!-- Searchable Audit Logs & CSV Export -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title" data-i18n="audit_logs_title">📋 Nhật ký Kiểm toán Sinh trắc & Cảnh báo An ninh</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <input type="text" class="input-text" id="log-search-input" data-i18n-placeholder="ph_search_name" placeholder="Tìm theo tên..." style="width:170px;padding:6px 10px;font-size:12px;" />
+                <select class="select-sm" id="log-filter-liveness">
+                  <option value="" data-i18n="opt_all_liveness">Tất cả Liveness</option>
+                  <option value="LIVE">LIVE</option>
+                  <option value="FAKE">FAKE</option>
+                </select>
+                <a href="/api/logs/export.csv" class="btn btn-sm btn-ghost" data-i18n="btn_export_csv">📥 Xuất CSV</a>
+                <button class="btn btn-sm btn-danger" id="btn-clear-logs" data-i18n="btn_clear_logs">🗑️ Xóa Log</button>
+              </div>
+            </div>
+            <div class="card-body data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_photo">Ảnh</th>
+                    <th data-i18n="th_time">Thời gian</th>
+                    <th data-i18n="th_identity">Danh tính</th>
+                    <th data-i18n="th_match">Độ khớp</th>
+                    <th>Liveness</th>
+                    <th data-i18n="th_pose">Tư thế 3D</th>
+                    <th data-i18n="th_age_gen">Tuổi / GT</th>
+                    <th data-i18n="th_event">Sự kiện</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-logs-tbody">
+                  <tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:20px;">Đang tải dữ liệu...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
