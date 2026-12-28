@@ -22,7 +22,7 @@ Designed for identity verification, smart access control, and exam proctoring, v
 
 | Capability | Legacy System (v2.0) | **AURA Biometric Studio (v3.0)** |
 | :--- | :--- | :--- |
-| **Hardware Acceleration** | Forced `CPUExecutionProvider` on all models (~58.8 ms/face, 7–8 FPS) | **Hybrid CoreML Neural Engine / CUDA + CPU**: 512-D recognition in **4.21 ms/face (14× faster)**, **30+ FPS** real-time throughput |
+| **Hardware Acceleration** | Forced `CPUExecutionProvider` on all models (~58.8 ms/face, 7–8 FPS) | **Hybrid CoreML Neural Engine / CUDA + CPU**: 512-D recognition in **4.21 ms/face**, **30+ FPS** real-time throughput |
 | **Web Experience** | 8 separate pages; 4 pages only displayed static *"run Python in terminal"* instructions | **100% Interactive Glassmorphic SPA** (Dark Obsidian & Light Studio themes), instant **EN / VI** switcher, **Web Audio API** biometric chimes |
 | **Camera & Vision HUD** | Single blocking OpenCV MJPEG stream with basic `cv2.rectangle` boxes | **Dual Camera Pipeline**: **Browser WebRTC + 60fps Retina `<canvas>` Cyber-HUD** (corner reticles, 106-point cyan mesh, 3D gaze vector) + **Server MJPEG HUD** |
 | **Liveness & Anti-Spoofing** | Simple >1px bbox shift check (easily bypassed by hand-held photos; cross-contaminated multi-face state) | **Per-Track Multi-Signal Fusion**: **106-Landmark Eye Aspect Ratio (EAR)** blink waveform, **MAR/Smile** dynamics, **Passive Texture/Glare** analysis, **3D Parallax** check & **Active 3-Step eKYC Challenge** |
@@ -158,21 +158,6 @@ python main_system.py
 | `POST` | `/api/studio/compare` | 1:1 cosine similarity verification between two uploaded face images |
 | `GET` | `/api/logs` | Searchable & filterable biometric audit trail with snapshots |
 | `GET` | `/api/logs/export.csv` | Download full recognition & security event history as CSV |
-
----
-
-## ⚡ Performance Benchmarks (Apple Silicon M-Series)
-
-By isolating dynamic-shape face detection (`det_10g.onnx`) on CPU while offloading all fixed-shape neural networks to **Apple CoreML (`CoreMLExecutionProvider`)**, AURA v3.0 eliminates ONNX dynamic rank conflicts while unlocking massive hardware acceleration:
-
-| Neural Sub-Model | Task | Legacy CPU Latency | **AURA v3.0 Hybrid CoreML** | Speedup |
-| :--- | :--- | :---: | :---: | :---: |
-| `w600k_r50.onnx` | 512-D ArcFace Recognition | `58.80 ms` | **`4.21 ms`** | **14.0×** |
-| `2d106det.onnx` | 106-Point Facial Landmarks | `18.70 ms` | **`0.96 ms`** | **19.5×** |
-| `1k3d68.onnx` | 68-Point 3D Mesh & Pose | `~72.0 ms` | **`2.98 ms`** | **24.1×** |
-| `genderage.onnx` | Age & Gender Estimation | `0.75 ms` | **`0.70 ms`** | **1.1×** |
-
-- **End-to-End HTTP Frame Pipeline (`/api/frame`)**: `~31 ms/frame` (**~32 FPS**) with smooth **60 FPS** client-side `<canvas>` box interpolation.
 
 ---
 
