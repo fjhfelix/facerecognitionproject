@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Build Face Embeddings v3.0 - CoreML / CUDA / CPU Hybrid Accelerated
-Uses AURAEngine to extract 512-D ArcFace embeddings + Master Centroids (~14x faster on Apple Silicon).
+Build Face Embeddings (new version)
+Uses AURAEngine to extract 512-D ArcFace embeddings + Master Centroids.
 """
 
 import os
@@ -13,7 +13,7 @@ from core.engine import AURAEngine
 
 def main():
     print("\n" + "=" * 64)
-    print("  AURA v3.0 - BUILDING 512-D FACE EMBEDDINGS & CENTROIDS")
+    print("  AURA - BUILDING 512-D FACE EMBEDDINGS & CENTROIDS")
     print("=" * 64)
 
     eng = AURAEngine()

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA Biometric Vision Studio v3.0</title>
+  <title>AURA Biometric Vision Studio</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body data-initial-tab="{{ initial_tab | default('live') }}">
@@ -19,7 +19,7 @@
         </div>
         <div class="brand-text">
           <div class="brand-title">AURA Vision</div>
-          <div class="brand-version">Biometric AI v3.0</div>
+          <div class="brand-version">New version</div>
         </div>
       </div>
 
@@ -140,7 +140,7 @@
                 </div>
                 <div class="viewport-toolbar">
                   <select class="select-sm" id="camera-source-select" title="Camera Source">
-                    <option value="webrtc" data-i18n="src_webrtc">Browser WebRTC (60fps HUD)</option>
+                    <option value="webrtc" data-i18n="src_webrtc">Browser WebRTC</option>
                     <option value="server" data-i18n="src_server">Server OpenCV Stream</option>
                   </select>
                   <select class="select-sm" id="webcam-device-select"></select>

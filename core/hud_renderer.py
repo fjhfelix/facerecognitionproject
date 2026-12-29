@@ -200,7 +200,7 @@ def render_biometric_hud(
         fps = telemetry.get("fps", 0.0)
         lat = telemetry.get("inference_ms", 0.0)
         accel = telemetry.get("accelerator_short", "CoreML+CPU")
-        hdr = f"AURA BIOMETRIC v3.0  |  {fps:.1f} FPS  |  {lat:.1f} ms  |  {accel}  |  Faces: {len(detections)}"
+        hdr = f"AURA BIOMETRIC  |  {fps:.1f} FPS  |  {lat:.1f} ms  |  {accel}  |  Faces: {len(detections)}"
         _draw_alpha_rect(out, (10, 10), (min(w - 10, 540), 40), COLOR_PANEL_BG, alpha=0.72)
         cv2.putText(out, hdr, (20, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.46, (235, 240, 245), 1, cv2.LINE_AA)
 

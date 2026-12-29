@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-AURA Biometric Vision Studio - Next-Gen Web Application Server (v3.0)
+AURA Biometric Vision Studio - Web Application Server (new version)
 - Zero-crash startup (works immediately even before any faces are enrolled!)
-- Dual Camera Support: Browser WebRTC 60fps Canvas HUD + Server OpenCV MJPEG Stream
+- Dual Camera Support: Browser WebRTC Canvas HUD + Server OpenCV MJPEG Stream
 - Interactive FaceID Guided Enrollment & Batch Photo Upload (Hot-Reloaded)
 - Active eKYC Liveness Challenge, Dataset Intelligence, 1:N & 1:1 Image Studio
 - Full Analytics, Proctoring Alerts, Face Snapshots & CSV Export
@@ -173,7 +173,7 @@ def api_system_info():
     eng = get_engine()
     return jsonify({
         "ok": True,
-        "version": "3.0.0",
+        "version": "new",
         "hardware": eng.models.hw_info,
         "accelerator_short": eng.models.accelerator_short,
         "config": eng.config,
@@ -198,7 +198,7 @@ def health():
     eng = get_engine()
     return jsonify({
         "status": "running",
-        "version": "3.0.0",
+        "version": "new",
         "accelerator": eng.models.accelerator_short,
         "model_loaded": True,
         "identities_count": len(eng.vault.centroid_names),
@@ -441,8 +441,8 @@ def api_clear_logs():
 if __name__ == "__main__":
     PORT = int(os.environ.get("PORT", 8080))
     print("\n" + "=" * 64)
-    print("  AURA BIOMETRIC VISION STUDIO v3.0")
-    print("  Hybrid CoreML/GPU Accelerated Recognition · 106-Pt Liveness · 3D Pose")
+    print("  AURA BIOMETRIC VISION STUDIO (new version)")
+    print("  Face recognition · Liveness check · Head pose")
     print("=" * 64)
 
     eng = get_engine()
@@ -451,4 +451,4 @@ if __name__ == "__main__":
     print(f"  [OK] Web Studio URL       : http://localhost:{PORT}")
     print("=" * 64 + "\n")
 
-    app.run(host="0.0.0.0", port=PORT, debug=False, threaded=True)
+    app.run(host="127.0.0.1", port=PORT, debug=False, threaded=True)

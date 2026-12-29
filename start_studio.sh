@@ -3,7 +3,7 @@ set -e
 cd "$(dirname "$0")"
 
 echo "========================================================"
-echo "  🚀 Starting AURA Biometric Vision Studio v3.0"
+echo "  🚀 Starting AURA Biometric Vision Studio (new version)"
 echo "========================================================"
 
 if [ -x "/opt/anaconda3/bin/python3" ]; then

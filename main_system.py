@@ -64,8 +64,8 @@ def print_menu():
     print("  [5] 🎯 Real-time Face Recognition (Main Feature)")
     print("  [6] 👁️  Liveness Detection (Anti-Spoofing)")
     print("  [7] 🔄 Head Pose Detection (Left/Right/Straight)")
-    print("  [8] 🚀 INTEGRATED SYSTEM (Desktop OpenCV HUD v3.0)")
-    print("  [9] 🌐 LAUNCH AURA WEB STUDIO v3.0 (Recommended - Browser UI)")
+    print("  [8] 🚀 INTEGRATED SYSTEM (Desktop OpenCV HUD, new version)")
+    print("  [9] 🌐 LAUNCH AURA WEB STUDIO (new version, browser)")
     print("  [0] ❌ Exit")
     print("-" * 60)
 

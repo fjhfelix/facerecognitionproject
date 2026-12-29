@@ -102,7 +102,7 @@ def estimate_pose_3d(
 ) -> Dict[str, Any]:
     """
     Extract accurate 3D Pitch, Yaw, Roll (in degrees) + 2D direction vector.
-    Note: InsightFace 1k3d68 stores face.pose as [pitch, yaw, roll] (fixed from legacy bug!).
+    Note: InsightFace 1k3d68 stores face.pose as [pitch, yaw, roll] (fixed from the old version).
     """
     pitch, yaw, roll = 0.0, 0.0, 0.0
     used_3d = False
@@ -264,7 +264,7 @@ def evaluate_image_quality(frame: np.ndarray, face: Any) -> Dict[str, Any]:
 class TrackBiometricState:
     """
     Per-person temporal state for Liveness, Blink Detection, Pose Smoothing,
-    and Proctoring Attention Tracking. Fixes legacy multi-face cross-contamination bug.
+    and Proctoring Attention Tracking. Fixes the old version's multi-face mix-up bug.
     """
 
     def __init__(self, track_id: int):
@@ -455,7 +455,7 @@ class TrackBiometricState:
 
 class ActiveChallengeManager:
     """
-    Interactive eKYC Biometric Liveness Challenge (like Apple FaceID / Banking KYC).
+    Interactive liveness challenge.
     Generates randomized 3-step live action challenges and verifies completion in real time.
     """
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Dataset 3D Pose & Quality Intelligence Analyzer v3.0
-Fixes legacy Pitch/Yaw axis swap bug and reports per-person 5-angle coverage.
+Dataset 3D Pose & Quality Intelligence Analyzer (new version)
+Fixes the old version's Pitch/Yaw axis swap bug and reports per-person 5-angle coverage.
 """
 
 import os
@@ -13,7 +13,7 @@ from core.engine import AURAEngine
 
 def main():
     print("\n" + "=" * 64)
-    print("  AURA v3.0 - DATASET 3D POSE & QUALITY INTELLIGENCE")
+    print("  AURA - DATASET 3D POSE & QUALITY INTELLIGENCE")
     print("=" * 64)
 
     eng = AURAEngine()

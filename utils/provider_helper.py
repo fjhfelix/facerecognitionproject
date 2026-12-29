@@ -10,8 +10,8 @@ from typing import Dict, List
 def get_optimal_providers(for_dynamic_detector: bool = False) -> List[str]:
     """
     Return optimal ONNX Runtime execution providers.
-    - Fixed-shape models (w600k_r50, 2d106det, 1k3d68, genderage) achieve 14x-19x
-      speedup via CoreMLExecutionProvider on Apple Silicon!
+    - Fixed-shape models (w600k_r50, 2d106det, 1k3d68, genderage) can use
+      CoreMLExecutionProvider on Apple Silicon (speed not measured).
     - Dynamic-shape detector (det_10g [1,3,'?','?']) runs safely on CUDA or CPU.
     """
     providers: List[str] = []

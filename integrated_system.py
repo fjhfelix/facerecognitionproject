@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AURA Integrated Biometric System v3.0 (Desktop OpenCV Window Mode)
+AURA Integrated Biometric System (new version) (Desktop OpenCV Window Mode)
 Powered by CoreML/GPU Hybrid Acceleration, 106-Pt Liveness, 3D Pose & Cyber HUD.
 """
 
@@ -33,7 +33,7 @@ def main():
     _should_exit = False
 
     print("\n" + "=" * 64)
-    print("  🚀 AURA INTEGRATED BIOMETRIC VISION SYSTEM v3.0 (CLI)")
+    print("  🚀 AURA INTEGRATED BIOMETRIC VISION SYSTEM (new version, CLI)")
     print("=" * 64)
 
     eng = AURAEngine()
@@ -61,7 +61,7 @@ def main():
             hud_style = styles[style_idx]
             res = eng.process_frame(frame, mirrored_input=False, enable_logging=True, include_mesh=(hud_style == "mesh"))
             vis = render_biometric_hud(frame, res["detections"], res["telemetry"], hud_style=hud_style, show_header=True)
-            cv2.imshow("AURA Biometric Vision v3.0", vis)
+            cv2.imshow("AURA Biometric Vision", vis)
 
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q"):

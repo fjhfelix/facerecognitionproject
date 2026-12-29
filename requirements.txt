@@ -1,5 +1,5 @@
 # ==========================================================
-# AURA BIOMETRIC VISION STUDIO v3.0 - DEPENDENCIES
+# AURA BIOMETRIC VISION STUDIO (new version) - DEPENDENCIES
 # Compatible: macOS (Apple Silicon CoreML / Intel), Windows, Linux
 # ==========================================================
 

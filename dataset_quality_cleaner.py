@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Dataset Quality & Near-Duplicate Cleaner v3.0
+Dataset Quality & Near-Duplicate Cleaner (new version)
 Automatically filters blurry, poorly lit, no-face, and near-duplicate (>96.5%) images.
 """
 
@@ -13,7 +13,7 @@ from core.engine import AURAEngine
 
 def main():
     print("\n" + "=" * 64)
-    print("  AURA v3.0 - DATASET QUALITY & DUPLICATE CLEANER")
+    print("  AURA - DATASET QUALITY & DUPLICATE CLEANER")
     print("=" * 64)
 
     eng = AURAEngine()

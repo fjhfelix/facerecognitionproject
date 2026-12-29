@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
-AURA Biometric Vision Engine v3.0
-- Hybrid CoreML / CUDA / CPU Hardware-Accelerated InsightFace Pipeline
-  (14x faster 512-D recognition, <1ms 106-pt landmarks, <3ms 3D 68-pt pose)
+AURA Biometric Vision Engine (new version)
+- CoreML / CUDA / CPU InsightFace Pipeline (speed not measured)
 - Multi-Face IoU + Centroid Tracker with Temporal Embedding Voting
 - Live Hot-Reloadable Identity Vault (Master Centroids + Top-K Exemplars)
 - Guided Multi-Angle FaceID Enrollment & Dataset Intelligence Analyzer

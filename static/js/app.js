@@ -1,6 +1,6 @@
 /**
- * AURA Biometric Vision Studio v3.0 - Interactive Frontend Engine
- * - 60fps Retina Canvas HUD with Smooth Spring Box Interpolation
+ * AURA Biometric Vision Studio (new version) - Frontend
+ * - Retina Canvas HUD with Smooth Spring Box Interpolation
  * - Adaptive Binary JPEG WebRTC Inference Loop + Server MJPEG Dual Mode
  * - Pure Web Audio API Biometric Harmonic Chimes
  * - Guided 5-Angle FaceID Scanner, Active eKYC Challenge, 1:N & 1:1 Image Studio
@@ -190,7 +190,7 @@
     hudStyle: 'cyber',
     activeMode: 'integrated',
 
-    // Inference & Smooth 60fps HUD state
+    // Inference & HUD state
     inferBusy: false,
     detections: [],
     smoothBoxes: new Map(), // track_id -> [x1, y1, x2, y2]
@@ -581,7 +581,7 @@
     }
   }
 
-  // ================= 60FPS RETINA VECTOR HUD CANVAS RENDERER =================
+  // ================= RETINA VECTOR HUD CANVAS RENDERER =================
   function renderHudLoop() {
     requestAnimationFrame(renderHudLoop);
     if (!state.cameraActive || state.cameraSource !== 'webrtc') return;
